@@ -6,21 +6,22 @@ on:
     types:
       - completed
 
+permissions:
+  actions: read
+  checks: write
+  contents: read
+  pull-requests: write
+
 jobs:
   knip-reporter:
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion != 'success' }}
+    timeout-minutes: 5
+    if: ${{ github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v1
         with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install
+          persist-credentials: false
 
       - uses: actions/download-artifact@v4
         with:
@@ -30,13 +31,13 @@ jobs:
 
       - name: Read pr number
         id: pr-number
-        uses: juliangruber/read-file-action@v1
-        with:
-          path: ./pr-number.txt
-          trim: true
+        run: |
+          read -r number < pr-number.txt
+          [[ "$number" =~ ^[1-9][0-9]*$ ]]
+          echo "number=$number" >> "$GITHUB_OUTPUT"
 
       - name: Report knip results to pull request
-        uses: ubiquity/knip-reporter@main
+        uses: ubiquity/knip-reporter@3026e146207a9bfea5188030bae2d46ec62eb85d # main
         with:
           verbose: true
           comment_id: ${{ github.workflow }}-reporter
@@ -45,5 +46,5 @@ jobs:
           ignore_results: false
           json_input: true
           json_input_file_name: knip-results.json
-          pull_request_number: ${{ steps.pr-number.outputs.content }}
+          pull_request_number: ${{ steps.pr-number.outputs.number }}
           token: ${{ secrets.GITHUB_TOKEN }}

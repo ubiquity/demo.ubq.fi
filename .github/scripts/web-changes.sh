@@ -14,7 +14,7 @@ fi
 code=false
 while IFS= read -r -d '' path; do
   case "$path" in
-    README.md|ci-optimization-report.md|.github/CODEOWNERS|.github/pull_request_template.md|\
+    README.md|ci-optimization-report.md|docs/*.md|.github/CODEOWNERS|.github/pull_request_template.md|\
     contracts/*|foundry.toml|remappings.txt|utils/select-test-repos.sh)
       ;;
     *)

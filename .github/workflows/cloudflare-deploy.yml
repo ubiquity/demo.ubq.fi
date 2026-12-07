@@ -6,6 +6,7 @@ on:
     paths-ignore:
       - README.md
       - ci-optimization-report.md
+      - 'docs/**/*.md'
       - .github/CODEOWNERS
       - .github/pull_request_template.md
       - contracts/**

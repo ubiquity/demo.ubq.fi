@@ -6,7 +6,8 @@ Read this report and `git log -8 --oneline` first after a restart. The starting 
 
 - [x] Read repository guidance, all six workflows, and their local build and check entry points. The repository has `README.md` and no `AGENTS.md`, separate CI guide, or local composite actions at the baseline.
 - [x] Inventory triggers, jobs, and public job timings.
-- [ ] Add and validate the change detection used by pull-request builds and Knip.
+- [x] Add and commit change detection for pull-request builds and Knip.
+- [ ] Exercise the change detector against synthetic commit histories during final validation.
 - [ ] Apply the remaining trigger, concurrency, timeout, checkout, and cache changes.
 - [ ] Run workflow and local validation, document scenarios and savings, and verify the final diff.
 

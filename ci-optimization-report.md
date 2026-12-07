@@ -8,7 +8,7 @@ Read this report and `git log -8 --oneline` first after a restart. The starting 
 - [x] Inventory triggers, jobs, and public job timings.
 - [x] Add and commit change detection for pull-request builds and Knip.
 - [ ] Exercise the change detector against synthetic commit histories during final validation.
-- [ ] Apply the remaining trigger, concurrency, timeout, checkout, and cache changes.
+- [x] Apply the remaining trigger, concurrency, timeout, checkout, and cache changes.
 - [ ] Run workflow and local validation, document scenarios and savings, and verify the final diff.
 
 ## Baseline inventory
